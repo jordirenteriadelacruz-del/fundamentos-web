@@ -1,0 +1,79 @@
+<div class="calendario-layout">
+  <div class="calendario-main-col">
+    <section class="cal-card" aria-label="Calendario académico">
+      <div class="cal-header">
+        <div>
+          <h1 class="cal-title">Calendario</h1>
+          <p class="cal-subtitle">Consulta tus clases, tareas, entregas y actividades organizadas por fecha.</p>
+        </div>
+
+        <div class="cal-view-switch" role="group" aria-label="Tipo de vista">
+          <button type="button" class="cal-pill-btn is-active" data-cal-view="mes">Mes</button>
+          <button type="button" class="cal-pill-btn" data-cal-view="semana">Semana</button>
+          <button type="button" class="cal-pill-btn" data-cal-view="dia">Día</button>
+        </div>
+      </div>
+
+      <div class="cal-toolbar">
+        <div class="cal-nav-group">
+          <button type="button" id="cal-today-btn" class="cal-btn">Hoy</button>
+          <button type="button" id="cal-prev-btn" class="cal-btn cal-btn-icon" aria-label="Anterior">&lt;</button>
+          <button type="button" id="cal-next-btn" class="cal-btn cal-btn-icon" aria-label="Siguiente">&gt;</button>
+          <span id="cal-current-label" class="cal-current-label">Agosto 2026</span>
+        </div>
+
+        <button type="button" id="cal-filter-toggle" class="cal-btn">
+          <span>▼</span>
+          <span>Filtrar</span>
+        </button>
+      </div>
+
+      <div id="cal-filter-bar" class="cal-filter-bar">
+        <select id="cal-filter-tipo">
+          <option value="todos">Todos los elementos</option>
+          <option value="evento">Clases y asesorías</option>
+          <option value="bloque_estudio">Bloques de estudio</option>
+          <option value="entrega">Entregas</option>
+        </select>
+
+        <select id="cal-filter-materia">
+          <option value="">Todas las materias</option>
+        </select>
+      </div>
+
+      <div id="cal-grid-container"></div>
+
+      <div class="cal-legend">
+        <span><i class="cal-dot" style="background:#3b82f6;"></i> Clases</span>
+        <span><i class="cal-dot" style="background:#22c55e;"></i> Entregas</span>
+        <span><i class="cal-dot" style="background:#f59e0b;"></i> Eventos / Estudio</span>
+        <span><i class="cal-dot" style="background:#8b5cf6;"></i> Exámenes</span>
+        <span><i class="cal-dot" style="background:#ec4899;"></i> Recordatorios</span>
+      </div>
+    </section>
+  </div>
+
+  <aside class="calendario-side-col">
+    <section class="cal-card" aria-label="Mini calendario">
+      <div class="mini-cal-header">
+        <button type="button" id="mini-prev-btn" class="cal-btn cal-btn-icon">&lt;</button>
+        <span id="mini-cal-label" class="mini-cal-label">Agosto 2026</span>
+        <button type="button" id="mini-next-btn" class="cal-btn cal-btn-icon">&gt;</button>
+      </div>
+      <div id="mini-cal-grid" class="mini-cal-grid"></div>
+    </section>
+
+    <section class="cal-card" aria-label="Agenda del día">
+      <div class="agenda-header">
+        <h2 class="cal-side-title">Agenda del día</h2>
+        <span id="agenda-date-badge" class="agenda-badge">20/08/2026</span>
+      </div>
+      <div id="agenda-day-list" class="agenda-list"></div>
+    </section>
+
+    <section class="cal-card" aria-label="Próximas entregas">
+      <h2 class="cal-side-title">Próximas entregas</h2>
+      <div id="cal-proximas-list" class="proximas-cal-list"></div>
+    </section>
+  </aside>
+</div>

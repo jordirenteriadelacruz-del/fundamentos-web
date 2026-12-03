@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudentFlow Wireframe</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/sidebar1.css" />
+  <link rel="stylesheet" href="./componentes/materia-form.css" />
+  <link rel="stylesheet" href="./componentes/materia-listado.css" />
+  <link rel="stylesheet" href="./componentes/tareas-view.css" />
+  <link rel="stylesheet" href="./componentes/calendario-view.css" />
+</head>
+
+<body>
+  <main class="wireframe-shell">
+    <aside class="wireframe-sidebar" aria-label="Barra lateral">
+      <div class="sidebar-brand">
+        <img src="./imgs/logo.jpeg" alt="Logo StudentFlow" class="sidebar-brand-logo" />
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⌂</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-nav-link is-active">
+          <span class="sidebar-nav-icon" aria-hidden="true">📖</span>
+          <span>Materias</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">🗒</span>
+          <span>Tareas</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">🗓</span>
+          <span>Calendario</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⏱</span>
+          <span>Pomodoro</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">📊</span>
+          <span>Estadísticas</span>
+        </a>
+        <a href="#" class="sidebar-nav-link">
+          <span class="sidebar-nav-icon" aria-hidden="true">⚙</span>
+          <span>Ajustes</span>
+        </a>
+      </nav>
+    </aside>
+
+    <section class="wireframe-main">
+      <header class="wireframe-header" aria-label="Encabezado">
+        <h1>Encabezado</h1>
+      </header>
+
+      <section class="wireframe-content" aria-label="Contenido principal">
+        <div id="Materias-component-slot" aria-label="Espacio del componente de materias"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./BD/materias.js"></script>
+  <script src="./materia-listado.js"></script>
+  <script src="./BD/tareas.js"></script>
+  <script src="./BD/calendario.js"></script>
+
+  <script>
+    const MateriasComponentSlot = document.getElementById("Materias-component-slot");
+    const navLinks = document.querySelectorAll(".sidebar-nav-link");
+
+    function setActiveNav(sectionName) {
+      navLinks.forEach((link) => {
+        const text = link.textContent.trim().toLowerCase();
+        link.classList.toggle("is-active", text.includes(sectionName));
+      });
+    }
+
+    async function loadMateriasComponent() {
+      setActiveNav("materias");
+      try {
+        const responseForm = await fetch("./componentes/materias-form.html");
+        const responseList = await fetch("./componentes/materia-listado.html");
+        if (!responseForm.ok || !responseList.ok) {
+          throw new Error(`Error cargando materias (${responseForm.status} / ${responseList.status})`);
+        }
+        const formHtml = await responseForm.text();
+        const listHtml = await responseList.text();
+        MateriasComponentSlot.innerHTML = formHtml + listHtml;
+        if (typeof initMateriaListEvents === "function") {
+          initMateriaListEvents();
+        }
+      } catch (error) {
+        console.error(error);
+        MateriasComponentSlot.innerHTML = `<p style="color:#dc2626;">${error.message}</p>`;
+      }
+    }
+
+    async function loadTareasComponent() {
+      console.log("Cargando vista de Tareas...");
+      setActiveNav("tareas");
+      try {
+        const response = await fetch("./componentes/tareas-view.html");
+        if (!response.ok) {
+          throw new Error(`No se encontró ./componentes/tareas-view.html (estado ${response.status})`);
+        }
+        MateriasComponentSlot.innerHTML = await response.text();
+        if (typeof initTareasEvents === "function") {
+          initTareasEvents();
+        } else {
+          console.warn("initTareasEvents no está definida; revisa ./BD/tareas.js");
+        }
+      } catch (error) {
+        console.error(error);
+        MateriasComponentSlot.innerHTML = `<p style="color:#dc2626;">${error.message}</p>`;
+      }
+    }
+
+    async function loadCalendarioComponent() {
+      setActiveNav("calendario");
+      try {
+        const response = await fetch("./componentes/calendario-view.html");
+        if (!response.ok) {
+          throw new Error(`No se encontró ./componentes/calendario-view.html (estado ${response.status})`);
+        }
+        MateriasComponentSlot.innerHTML = await response.text();
+        if (typeof initCalendarioEvents === "function") {
+          await initCalendarioEvents();
+        }
+      } catch (error) {
+        console.error(error);
+        MateriasComponentSlot.innerHTML = `<p style="color:#dc2626;">${error.message}</p>`;
+      }
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const text = link.textContent.trim().toLowerCase();
+        console.log("Click en menú:", text);
+
+        if (text.includes("materias")) {
+          loadMateriasComponent();
+        } else if (text.includes("tareas")) {
+          loadTareasComponent();
+        } else if (text.includes("calendario")) {
+          loadCalendarioComponent();
+        }
+      });
+    });
+
+    loadMateriasComponent();
+  </script>
+</body>
+
+</html>

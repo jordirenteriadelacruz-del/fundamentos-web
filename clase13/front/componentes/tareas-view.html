@@ -1,0 +1,202 @@
+
+ <div class="tareas-layout">
+  <!-- Nueva tarea -->
+  <section class="tarea-card" aria-label="Nueva tarea">
+    <h1 class="tarea-card-title">
+      <span>📋</span>
+      <span id="tarea-form-heading">Nueva tarea</span>
+    </h1>
+
+    <form id="tarea-form">
+      <div class="tarea-form-grid">
+        <div class="tarea-field">
+          <label for="tarea-titulo">Título de la tarea <span class="tarea-req">*</span></label>
+          <input type="text" id="tarea-titulo" placeholder="Ej: Ensayo sobre IA" required />
+        </div>
+
+        <div class="tarea-field">
+          <label for="tarea-materia">Materia <span class="tarea-req">*</span></label>
+          <select id="tarea-materia" required>
+            <option value="">Selecciona materia</option>
+          </select>
+        </div>
+
+        <div class="tarea-field">
+          <label for="tarea-fecha">Fecha de entrega <span class="tarea-req">*</span></label>
+          <input type="date" id="tarea-fecha" required />
+        </div>
+
+        <div class="tarea-field">
+          <label for="tarea-prioridad">Prioridad</label>
+          <select id="tarea-prioridad">
+            <option value="Alta">🔴 Alta</option>
+            <option value="Media">🟡 Media</option>
+            <option value="Baja">🟢 Baja</option>
+          </select>
+        </div>
+
+        <div class="tarea-field">
+          <label for="tarea-carga">Carga estimada</label>
+          <input type="number" id="tarea-carga" min="1" max="100" placeholder="Ej: 2 horas" />
+        </div>
+
+        <div class="tarea-field">
+          <label for="tarea-estado">Estado</label>
+          <select id="tarea-estado">
+            <option value="Pendiente">⚪ Pendiente</option>
+            <option value="Completada">✅ Completada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tarea-form-actions">
+        <button type="button" id="tarea-clear-btn" class="btn-tarea-clear">Limpiar</button>
+        <button type="submit" id="tarea-submit-btn" class="btn-tarea-submit">Agregar tarea</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Parte inferior: Tareas pendientes (funcional) + Próximas entregas (estático) -->
+  <div class="tareas-bottom-grid">
+    <section class="tarea-card" aria-label="Tareas pendientes">
+      <div class="tareas-pendientes-header">
+        <h2 class="tarea-card-title" style="margin: 0;">
+          <span>☰</span>
+          <span>Tareas pendientes</span>
+          <span id="tareas-pendientes-count" class="tarea-badge-count">0</span>
+        </h2>
+
+        <button type="button" id="tarea-toggle-filter-btn" class="btn-tarea-filter">
+          <span>▼</span>
+          <span>Filtrar</span>
+        </button>
+      </div>
+
+      <div id="tarea-filter-bar" class="tarea-filter-bar">
+        <select id="tarea-filter-materia">
+          <option value="">Todas las materias</option>
+        </select>
+        <select id="tarea-filter-prioridad">
+          <option value="">Todas las prioridades</option>
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+        <select id="tarea-filter-estado">
+          <option value="Pendiente">Solo pendientes</option>
+          <option value="Todas">Todas (incluye completadas)</option>
+          <option value="Completada">Solo completadas</option>
+        </select>
+      </div>
+
+      <table class="tareas-table">
+        <thead>
+          <tr>
+            <th>Tarea</th>
+            <th>Materia</th>
+            <th>Fecha</th>
+            <th>Prioridad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tareas-table-body">
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 18px;">Cargando tareas...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tareas-footer">
+        <label style="display: flex; align-items: center; gap: 6px;">
+          Mostrar
+          <select id="tarea-page-size" style="padding: 3px 8px; border-radius: 8px; border: 1px solid #cbd5e1;">
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+          por página
+        </label>
+
+        <div id="tareas-pagination" class="tareas-pagination"></div>
+      </div>
+    </section>
+
+    <!-- Estático según indicación -->
+    <aside class="tarea-card" aria-label="Próximas entregas">
+      <h2 class="tarea-card-title">
+        <span>🗓</span>
+        <span>Próximas entregas</span>
+        <span class="tarea-badge-count">4</span>
+      </h2>
+
+      <div class="proximas-item">
+        <div class="proximas-left">
+          <span class="proximas-dot" style="background: #ef4444;"></span>
+          <div>
+            <div class="proximas-titulo">Proyecto - Entrega 1</div>
+            <div class="proximas-sub">
+              <span class="materia-chip" style="background: #ffedd5; color: #c2410c;">Desarrollo Web</span>
+              Desarrollo de módulo
+            </div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="proximas-sub" style="margin-top: 0; margin-bottom: 4px;">28/05/2025</div>
+          <span class="proximas-dias normal">2 días</span>
+        </div>
+      </div>
+
+      <div class="proximas-item">
+        <div class="proximas-left">
+          <span class="proximas-dot" style="background: #f59e0b;"></span>
+          <div>
+            <div class="proximas-titulo">Laboratorio 4</div>
+            <div class="proximas-sub">
+              <span class="materia-chip" style="background: #dcfce7; color: #15803d;">Bases de Datos</span>
+              Consultas SQL
+            </div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="proximas-sub" style="margin-top: 0; margin-bottom: 4px;">25/05/2025</div>
+          <span class="proximas-dias urgente">-1 día</span>
+        </div>
+      </div>
+
+      <div class="proximas-item">
+        <div class="proximas-left">
+          <span class="proximas-dot" style="background: #3b82f6;"></span>
+          <div>
+            <div class="proximas-titulo">Ensayo: Inteligencia Artificial</div>
+            <div class="proximas-sub">
+              <span class="materia-chip" style="background: #dbeafe; color: #1d4ed8;">IA</span>
+              Análisis de aplicaciones
+            </div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="proximas-sub" style="margin-top: 0; margin-bottom: 4px;">22/05/2025</div>
+          <span class="proximas-dias urgente">-4 días</span>
+        </div>
+      </div>
+
+      <div class="proximas-item">
+        <div class="proximas-left">
+          <span class="proximas-dot" style="background: #22c55e;"></span>
+          <div>
+            <div class="proximas-titulo">Examen 2</div>
+            <div class="proximas-sub">
+              <span class="materia-chip" style="background: #dcfce7; color: #166534;">Algoritmos</span>
+              Temas 1 a 4
+            </div>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="proximas-sub" style="margin-top: 0; margin-bottom: 4px;">05/06/2025</div>
+          <span class="proximas-dias normal">10 días</span>
+        </div>
+      </div>
+
+      <a href="#" class="proximas-footer-link" onclick="event.preventDefault();">Ver todas las entregas &gt;</a>
+    </aside>
+  </div>
+</div>

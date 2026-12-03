@@ -1,0 +1,361 @@
+.tareas-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tarea-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.tarea-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tarea-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tarea-form-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr 1fr 0.9fr 0.8fr 0.9fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.tarea-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tarea-field label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tarea-req {
+  color: #dc2626;
+}
+
+.tarea-field input,
+.tarea-field select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.tarea-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-tarea-clear {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-tarea-submit {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tareas-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tareas-pendientes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-tarea-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-tarea-filter.is-active {
+  border-color: #7c3aed;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.tarea-filter-bar {
+  display: none;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.tarea-filter-bar.is-open {
+  display: flex;
+}
+
+.tarea-filter-bar select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.tareas-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tareas-table th {
+  text-align: left;
+  padding: 10px 8px;
+  font-size: 0.85rem;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tareas-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.9rem;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.tarea-check-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tarea-done-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.materia-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prioridad-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.prioridad-alta {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.prioridad-media {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.prioridad-baja {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.tarea-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tarea-icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.tarea-icon-btn:hover {
+  background: #f1f5f9;
+}
+
+.tareas-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: #64748b;
+}
+
+.tareas-pagination {
+  display: flex;
+  gap: 4px;
+}
+
+.tareas-pagination button {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tareas-pagination button.is-active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* Próximas entregas (estático) */
+.proximas-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.proximas-item:last-of-type {
+  border-bottom: none;
+}
+
+.proximas-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.proximas-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.proximas-titulo {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.proximas-sub {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.proximas-dias {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.proximas-dias.urgente {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.proximas-dias.normal {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.proximas-footer-link {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  color: #6d28d9;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+  .tarea-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tareas-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tarea-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

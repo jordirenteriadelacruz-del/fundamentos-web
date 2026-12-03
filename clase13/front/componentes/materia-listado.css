@@ -1,0 +1,137 @@
+
+.materia-list-card {
+  margin-top: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 24px;
+}
+
+.materia-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.materia-list-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+
+.materia-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: #ffffff;
+}
+
+.materia-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.materias-table {
+  width: 100%;
+  border-collapse: separate; 
+  border-spacing: 0 10px;
+}
+
+.materias-table th {
+  padding: 10px 16px;
+  text-align: left;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+
+.materias-table tbody tr {
+  background-color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.materias-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.materias-table tbody td {
+  padding: 14px 16px;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.materias-table tbody td:first-child {
+  border-left: 1px solid #e2e8f0;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.materias-table tbody td:last-child {
+  border-right: 1px solid #e2e8f0;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.materia-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.color-bar-indicator {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.color-dot {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-action {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  border: 1px solid #cbd5e1;
+}
+
+.btn-edit:hover {
+  border-color: #94a3b8;
+  background-color: #f1f5f9;
+}
+
+.btn-delete {
+  border: 1px solid #fecaca;
+}
+
+.btn-delete:hover {
+  border-color: #f87171;
+  background-color: #fef2f2;
+}

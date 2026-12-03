@@ -1,0 +1,43 @@
+<section class="materia-form-section">
+  <div class="materia-form-section-header">
+    <div class="materia-form-section-copy">
+      <h1>Materias</h1>
+      <p>Organiza tus asignaturas y asígnales un color.</p>
+    </div>
+    <button type="button" id="btn-nueva-materia" class="materia-form-new-button">+ Nueva materia</button>
+  </div>
+
+  <div class="materia-form-card" id="materia-form-card">
+    <div class="materia-form-card-header">
+      <h2 id="materia-form-title">Nueva materia</h2>
+    </div>
+    <div class="materia-form-card-body">
+      <form id="materia-form" class="materia-form-row">
+        <input type="hidden" id="materia-id" name="id" value="" />
+
+        <div class="materia-field">
+          <span>Nombre de la materia</span>
+          <input type="text" name="nombre" id="nombre" placeholder="Ej: Algoritmos" required />
+        </div>
+
+        <div class="materia-field">
+          <span>Código</span>
+          <input type="text" name="codigo" id="codigo" placeholder="Ej: ALG-101" required />
+        </div>
+
+        <div class="materia-field">
+          <span>Color identificador</span>
+          <div class="materia-color-group">
+            <input type="color" name="color" id="color" value="#7C3AED" />
+            <input type="text" id="color-hex" value="#7C3AED" readonly />
+          </div>
+        </div>
+
+        <div class="materia-form-actions">
+          <button type="submit" id="materia-submit-btn" class="materia-save-button">Guardar</button>
+          <button type="button" id="materia-cancel-btn" class="materia-cancel-button">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

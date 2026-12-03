@@ -1,0 +1,42 @@
+<div class="materia-list-card">
+  <div class="materia-list-header">
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <h2 class="materia-list-title">Listado de materias</h2>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 0.9rem; color: #475569;">
+        Mostrar
+        <select id="materia-page-size" style="padding: 4px 8px; border-radius: 8px; border: 1px solid #cbd5e1;">
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+          <option value="25">25</option>
+        </select>
+        registros
+      </label>
+    </div>
+
+    <div class="materia-search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="materia-search-input" placeholder="Buscar materia..." />
+    </div>
+  </div>
+
+  <table class="materias-table">
+    <thead>
+      <tr>
+        <th data-sort="nombre" style="cursor: pointer;">Materia ↕</th>
+        <th data-sort="codigo" style="cursor: pointer;">Código ↕</th>
+        <th>Color</th>
+        <th style="text-align: center;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="materias-table-body">
+      <tr>
+        <td colspan="4" style="text-align: center; padding: 20px;">Cargando materias...</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 12px;">
+    <p id="materia-table-info" style="margin: 0; font-size: 0.9rem; color: #64748b;"></p>
+    <nav id="materia-pagination" style="display: flex; gap: 6px;" aria-label="Paginación de materias"></nav>
+  </div>
+</div>
